@@ -493,3 +493,21 @@ footer p {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+/* Ajuste de animación para celulares */
+@media (max-width: 768px) {
+    .hero-decoration {
+        animation: burgerFloatMobile 5s ease-in-out infinite;
+        will-change: transform;
+        backface-visibility: hidden;
+    }
+
+    @keyframes burgerFloatMobile {
+        0%, 100% {
+            transform: translate3d(0, 0, 0) rotate(-10deg);
+        }
+
+        50% {
+            transform: translate3d(0, -12px, 0) rotate(-6deg);
+        }
+    }
+}
