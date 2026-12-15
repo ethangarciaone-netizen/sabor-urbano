@@ -1,0 +1,495 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --orange: #ff6b1a;
+    --yellow: #ffc928;
+    --red: #e83b22;
+    --dark: #24201e;
+    --cream: #fff8ed;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+}
+
+/* NAVEGACIÓN */
+
+.navbar {
+    width: 100%;
+    padding: 20px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--white);
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 900;
+    color: var(--dark);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--orange);
+}
+
+.nav-button {
+    text-decoration: none;
+    background: var(--orange);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-weight: 800;
+    transition: 0.3s;
+}
+
+.nav-button:hover,
+.main-button:hover {
+    background: var(--red);
+    transform: translateY(-3px);
+}
+
+/* PORTADA */
+
+.hero {
+    min-height: 550px;
+    padding: 80px 10%;
+    background: linear-gradient(120deg, #ff6b1a, #ff982c);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    position: relative;
+}
+
+.hero-content {
+    max-width: 600px;
+    z-index: 2;
+}
+
+.tag {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--dark);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    padding: 10px 17px;
+    border-radius: 30px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 6vw, 75px);
+    line-height: 1.05;
+    font-weight: 900;
+    color: white;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: var(--yellow);
+}
+
+.hero p {
+    color: white;
+    font-size: 17px;
+    line-height: 1.7;
+    max-width: 450px;
+    margin-bottom: 30px;
+}
+
+.main-button {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--dark);
+    text-decoration: none;
+    padding: 16px 28px;
+    border-radius: 35px;
+    font-weight: 900;
+    transition: 0.3s;
+}
+
+.hero-decoration {
+    font-size: clamp(130px, 23vw, 280px);
+    transform: rotate(-15deg);
+    filter: drop-shadow(15px 20px 10px rgba(0,0,0,0.2));
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(-15deg);
+    }
+
+    50% {
+        transform: translateY(-20px) rotate(-8deg);
+    }
+}
+
+/* MENÚ */
+
+.menu-section {
+    padding: 90px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 900;
+    margin-bottom: 10px;
+}
+
+.section-heading p {
+    color: #777;
+}
+
+/* CATEGORÍAS */
+
+.categories {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 65px;
+}
+
+.categories a {
+    text-decoration: none;
+    background: white;
+    color: var(--dark);
+    padding: 14px 23px;
+    border-radius: 30px;
+    font-weight: 800;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.categories a:hover,
+.categories a.selected {
+    background: var(--orange);
+    color: white;
+    transform: translateY(-4px);
+}
+
+/* CATEGORÍAS DE COMIDA */
+
+.food-category {
+    margin-bottom: 70px;
+    scroll-margin-top: 30px;
+}
+
+.food-category h3 {
+    font-size: 27px;
+    font-weight: 900;
+    margin-bottom: 25px;
+    border-left: 6px solid var(--orange);
+    padding-left: 15px;
+}
+
+/* CUADRÍCULA */
+
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+/* TARJETAS */
+
+.food-card {
+    background: white;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+
+    opacity: 0;
+    transform: translateY(25px);
+
+    transition:
+        opacity 0.6s ease,
+        transform 0.6s ease,
+        box-shadow 0.3s ease;
+}
+
+.food-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.food-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+}
+
+/* IMÁGENES: MENOS ZOOM */
+
+.food-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+    background: #2c2622;
+    padding: 5px;
+}
+
+/* INFORMACIÓN */
+
+.food-info {
+    padding: 23px;
+}
+
+.food-info h4 {
+    font-size: 20px;
+    font-weight: 900;
+    margin-bottom: 10px;
+}
+
+.food-info p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #777;
+    min-height: 65px;
+    margin-bottom: 15px;
+}
+
+.food-info strong {
+    display: inline-block;
+    color: var(--red);
+    font-size: 21px;
+    font-weight: 900;
+}
+
+/* SABORES DE BEBIDAS */
+
+.flavor-list {
+    font-size: 11px;
+    line-height: 1.7;
+    color: #999;
+    font-weight: 600;
+    margin-top: -5px;
+    margin-bottom: 15px;
+}
+
+/* BEBIDAS: TARJETAS MÁS COMPACTAS */
+
+#bebidas .food-grid {
+    grid-template-columns: repeat(2, minmax(0, 320px));
+    justify-content: center;
+    gap: 30px;
+}
+
+#bebidas .food-card img {
+    height: 180px;
+}
+
+#bebidas .food-info {
+    padding: 20px;
+}
+
+/* PROMOCIÓN */
+
+.promo {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.promo h2 {
+    font-size: clamp(25px, 4vw, 42px);
+    font-weight: 900;
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.promo p {
+    color: var(--yellow);
+    font-weight: 600;
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+    background: #171513;
+    padding: 35px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+footer .logo {
+    color: white;
+}
+
+footer p {
+    color: #aaa;
+    font-size: 12px;
+}
+
+/* CELULARES Y TABLETS */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 18px 5%;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .hero {
+        padding: 70px 7%;
+        min-height: 500px;
+        text-align: center;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .hero p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-decoration {
+        font-size: 130px;
+        margin-top: 35px;
+    }
+
+    .menu-section {
+        padding: 65px 6%;
+    }
+
+    .categories {
+        gap: 10px;
+    }
+
+    .categories a {
+        font-size: 12px;
+        padding: 12px 15px;
+    }
+
+    .food-grid {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    #bebidas .food-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    footer {
+        text-align: center;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .food-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .food-card img {
+        height: 190px;
+    }
+
+    #bebidas .food-grid {
+        grid-template-columns: 1fr;
+        max-width: 340px;
+        margin: 0 auto;
+    }
+
+    #bebidas .food-card img {
+        height: 180px;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+}
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+/* ===== REDISEÑO DE FOTOGRAFÍAS ===== */
+
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 260px));
+    justify-content: center;
+    gap: 25px;
+}
+
+.food-card {
+    overflow: hidden;
+    padding: 0;
+    border-radius: 15px;
+}
+
+.food-card img {
+    display: block;
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    object-position: center;
+    padding: 0;
+    margin: 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+/* Información del producto */
+.food-card h3,
+.food-card p,
+.food-card .price {
+    margin-left: 15px;
+    margin-right: 15px;
+}
+
+/* Bebidas */
+#bebidas .food-grid {
+    grid-template-columns: repeat(2, minmax(0, 260px));
+}
+
+/* Adaptación a celulares */
+@media (max-width: 600px) {
+    .food-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .food-card img {
+        height: 140px;
+    }
+
+    #bebidas .food-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
